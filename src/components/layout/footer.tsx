@@ -48,6 +48,17 @@ export function Footer() {
                   {t("privacy")}
                 </Link>
               </li>
+              {/* App móvil: URLs declaradas en Google Play y App Store */}
+              <li>
+                <Link href="/app-privacy" className="hover:text-primary transition-colors">
+                  {t("appPrivacy")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/delete-account" className="hover:text-primary transition-colors">
+                  {t("deleteAccount")}
+                </Link>
+              </li>
             </ul>
           </div>
 

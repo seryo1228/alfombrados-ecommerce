@@ -29,12 +29,30 @@
       "viewProject": "View Project",
       "seeAll": "See All Projects",
       "items": {
-        "item1": { "title": "Sunset Geometric Rug", "description": "Modern design with warm tones for living room" },
-        "item2": { "title": "Lavender Floral Rug", "description": "Inspired by botanical gardens, organic style" },
-        "item3": { "title": "Forest Abstract Rug", "description": "Natural palette with mixed cut & loop textures" },
-        "item4": { "title": "Golden Minimalist Rug", "description": "Clean lines with metallic accents" },
-        "item5": { "title": "Oceanic XL Rug", "description": "Statement piece for large spaces" },
-        "item6": { "title": "Custom Logo Rug", "description": "Personalized corporate design for office" }
+        "item1": {
+          "title": "Sunset Geometric Rug",
+          "description": "Modern design with warm tones for living room"
+        },
+        "item2": {
+          "title": "Lavender Floral Rug",
+          "description": "Inspired by botanical gardens, organic style"
+        },
+        "item3": {
+          "title": "Forest Abstract Rug",
+          "description": "Natural palette with mixed cut & loop textures"
+        },
+        "item4": {
+          "title": "Golden Minimalist Rug",
+          "description": "Clean lines with metallic accents"
+        },
+        "item5": {
+          "title": "Oceanic XL Rug",
+          "description": "Statement piece for large spaces"
+        },
+        "item6": {
+          "title": "Custom Logo Rug",
+          "description": "Personalized corporate design for office"
+        }
       }
     },
     "about": {
@@ -44,10 +62,22 @@
       "description2": "We believe that manual art has the power to transform lives. That's why we teach, create, and share this passion with everyone who wants to learn. From our workshops to every custom piece, we seek to leave a positive footprint.",
       "floatingCard": "People trained in tufting",
       "pillars": {
-        "impact": { "title": "Social Impact", "description": "We create jobs and opportunities in our community" },
-        "craft": { "title": "Premium Craft", "description": "Top-quality materials in every piece" },
-        "community": { "title": "Community", "description": "A network of artisans growing together" },
-        "education": { "title": "Education", "description": "Accessible workshops for all skill levels" }
+        "impact": {
+          "title": "Social Impact",
+          "description": "We create jobs and opportunities in our community"
+        },
+        "craft": {
+          "title": "Premium Craft",
+          "description": "Top-quality materials in every piece"
+        },
+        "community": {
+          "title": "Community",
+          "description": "A network of artisans growing together"
+        },
+        "education": {
+          "title": "Education",
+          "description": "Accessible workshops for all skill levels"
+        }
       }
     },
     "features": {
@@ -280,7 +310,9 @@
     "machines": "Tufting Guns",
     "yarn": "Yarn & Thread",
     "frames": "Frames",
-    "copyright": "2026 Alfombra2. Social project developed in San Antonio de los Altos, Venezuela. All rights reserved."
+    "copyright": "2026 Alfombra2. Social project developed in San Antonio de los Altos, Venezuela. All rights reserved.",
+    "appPrivacy": "App Privacy",
+    "deleteAccount": "Delete Account"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -399,5 +431,198 @@
     "learnMore": "Learn More",
     "contactUs": "Contact Us",
     "whatsapp": "WhatsApp"
+  },
+  "appPrivacy": {
+    "backHome": "Back to home",
+    "badge": "Mobile app",
+    "title": "Privacy Policy — Alfombra2 App",
+    "subtitle": "What data the Alfombra2 management app handles, where it is stored and who it is shared with.",
+    "lastUpdated": "Last updated: August 7, 2026",
+    "intro": "Alfombra2 is a management app for handcrafted rug workshops: it handles inventory, orders, production, payments, expenses and cash. This policy applies exclusively to the mobile app (com.alfombrados.erp). The online store is governed by its own privacy policy.",
+    "highlightLabel": "The essentials in one sentence:",
+    "highlight": "your business data is stored on your own phone. It only leaves the device if you create a cloud account to back it up or if you use the artificial intelligence features.",
+    "s1Title": "1. Who is responsible",
+    "s1Body": "The data controller is the developer of Alfombra2. For any privacy enquiry, write to",
+    "s2Title": "2. What data the app handles",
+    "dataGroups": [
+      {
+        "title": "Your business data",
+        "body": "The data you record while using the app: products and inventory, orders, production runs, payments, expenses, cash movements, assets and your customers' details (name, phone and contact channel). It is stored in a local database inside your device and works without an internet connection. The app does not access your phone's contact list."
+      },
+      {
+        "title": "Account data (optional)",
+        "body": "Only if you choose to create a cloud account to back up and sync your data across devices: your name, your email address, your business name and a password. The password is never stored in plain text: it is hashed with bcrypt and is not readable, not even by us."
+      },
+      {
+        "title": "Photos and camera",
+        "body": "The app requests access to the camera and your photos only when you choose to add an image to a product or an order, or to upload a visual reference to generate a design. Your gallery is never accessed in the background."
+      },
+      {
+        "title": "Microphone",
+        "body": "The app requests microphone access only when you start voice dictation. The audio is sent to be transcribed into text and is not stored after transcription."
+      },
+      {
+        "title": "Biometric data",
+        "body": "If you enable fingerprint or face unlock, the verification is performed by your phone's operating system. The app only receives a success or failure result: it never accesses your fingerprint or face, nor transmits them to any server."
+      },
+      {
+        "title": "Analytics and errors",
+        "body": "To understand which features are used and to detect failures, the app may send anonymous events (for example, an order was created) and technical error messages. These events do not include customer names, emails, descriptions or individual amounts. They are identified by a random code, not by your personal identity."
+      }
+    ],
+    "s3Title": "3. Who data is shared with",
+    "s3Body": "We do not sell your data nor use it for advertising. It is shared only with the providers required for certain features to exist:",
+    "thirdParties": [
+      {
+        "name": "OpenAI",
+        "data": "The text you write to the assistant and the audio you dictate",
+        "when": "Only when using the assistant or voice dictation"
+      },
+      {
+        "name": "Google (Gemini)",
+        "data": "The design description and reference image",
+        "when": "Only when generating a rug design"
+      },
+      {
+        "name": "RevenueCat",
+        "data": "Account identifier and subscription status",
+        "when": "Only if you subscribe to the Pro plan"
+      },
+      {
+        "name": "Google Play / App Store",
+        "data": "The subscription payment",
+        "when": "Only when purchasing or renewing"
+      },
+      {
+        "name": "Cloudinary",
+        "data": "The images you upload",
+        "when": "Only with an active cloud account"
+      },
+      {
+        "name": "PostHog",
+        "data": "Anonymous usage events and errors",
+        "when": "During normal use"
+      },
+      {
+        "name": "Email provider",
+        "data": "Your email address, to send you the verification code",
+        "when": "Only when signing up or recovering your account"
+      }
+    ],
+    "s3Note": "We may also disclose information if a law or a competent authority formally requires us to do so.",
+    "s4Title": "4. Where data is stored",
+    "s4Body": "Local data lives on your device, protected by the operating system's app sandboxing. If you enable the cloud account, a copy is stored on our servers (hosted in the United States), where each business's data is separated from everyone else's and is only accessible with your credentials.",
+    "s5Title": "5. Security",
+    "securityItems": [
+      "All communication with our servers is encrypted via HTTPS.",
+      "Passwords are stored hashed with bcrypt, never in plain text.",
+      "You can protect the app with a PIN and with your fingerprint or face.",
+      "Each business's data is isolated: one account can never access another's data."
+    ],
+    "s5Note": "No system is infallible, but we maintain these measures and review them after any incident.",
+    "s6Title": "6. How long data is kept",
+    "s6Body": "Local data stays on your device until you delete it or uninstall the app. Cloud data is kept for as long as your account exists. When you delete your account, it is removed immediately and permanently from the database; it may persist for up to 14 days in automatic backups, after which those backups expire and are deleted automatically.",
+    "s7Title": "7. Your rights",
+    "rights": [
+      {
+        "label": "Access and portability",
+        "body": "you can export your orders, payments, expenses and inventory to CSV files from within the app."
+      },
+      {
+        "label": "Rectification",
+        "body": "you can edit or delete any record directly in the app."
+      },
+      {
+        "label": "Deletion",
+        "body": "you can delete your account and all its data whenever you want."
+      },
+      {
+        "label": "Withdraw permissions",
+        "body": "you can revoke camera, microphone or biometric access from your phone settings; only the features that depend on them will stop working."
+      }
+    ],
+    "deleteLink": "How to delete your account and data",
+    "s8Title": "8. Minors",
+    "s8Body": "Alfombra2 is a business management tool intended for adults. It is not designed for children under 13 and does not knowingly collect their data.",
+    "s9Title": "9. Changes to this policy",
+    "s9Body": "If we update this policy, we will change the date in the header and publish the new version at this same address. If the change is significant, we will notify you inside the app.",
+    "s10Title": "10. Contact",
+    "s10Body": "For questions, requests about your data or any privacy matter, write to us. We respond within a maximum of 30 days."
+  },
+  "deleteAccount": {
+    "backHome": "Back to home",
+    "badge": "Mobile app",
+    "title": "Delete your account and data",
+    "subtitle": "How to delete your Alfombra2 app account and all associated information.",
+    "lastUpdated": "App: Alfombra2 (com.alfombrados.erp) · Updated August 7, 2026",
+    "intro": "You can delete your Alfombra2 account and all associated data at any time. There are two ways to do it.",
+    "opt1Title": "Option 1 — From the app (immediate)",
+    "steps": [
+      "Open Alfombra2 and sign in to your account.",
+      "Go to the Más (More) tab and open Configuración (Settings).",
+      "Scroll to the Cuenta (Account) section and tap Eliminar cuenta (Delete account).",
+      "Confirm by typing your password. Deletion runs instantly."
+    ],
+    "opt1Note": "For security, only the account holder can delete it, which is why the password is requested again.",
+    "opt2Title": "Option 2 — By email",
+    "opt2Body": "If you no longer have access to the app, write to us from the same email address you registered with and we will process the deletion.",
+    "opt2Button": "Request deletion by email",
+    "opt2Note": "We will verify the request comes from the account holder and complete it within a maximum of 30 days (usually in under 72 hours). We will confirm by email once it is done.",
+    "deletedTitle": "What gets deleted",
+    "deletedIntro": "The following is permanently erased from our servers:",
+    "deletedItems": [
+      {
+        "cat": "Account",
+        "data": "Your user, name, email, password and the associated business"
+      },
+      {
+        "cat": "Customers",
+        "data": "Names, phone numbers and contact channels"
+      },
+      {
+        "cat": "Orders",
+        "data": "Orders, line items, status history and production runs"
+      },
+      {
+        "cat": "Finances",
+        "data": "Payments, expenses, transfers, cash adjustments and exchange rates"
+      },
+      {
+        "cat": "Inventory",
+        "data": "Products, lots, movements, categories, brands and assets"
+      },
+      {
+        "cat": "Settings",
+        "data": "Cash accounts, payment methods and business counters"
+      },
+      {
+        "cat": "Assistant",
+        "data": "Action log and AI feature usage"
+      }
+    ],
+    "restTitle": "What happens to everything else",
+    "restItems": [
+      {
+        "title": "Data on your phone",
+        "body": "information stored locally on the device is removed when you uninstall the app or clear the app data from system settings."
+      },
+      {
+        "title": "Backups",
+        "body": "your data may remain for up to 14 days in the database's automatic backups. After that period, those backups expire and are deleted automatically."
+      },
+      {
+        "title": "Subscription",
+        "body": "deleting the account does not cancel your subscription. If you have an active Pro plan, cancel it from your subscription in Google Play or the App Store to avoid future renewals."
+      },
+      {
+        "title": "Billing records",
+        "body": "app stores keep their own purchase receipts according to their policies; those records are not under our control."
+      }
+    ],
+    "warningLabel": "Deletion is irreversible.",
+    "warning": "There is no way to recover the account or the data after confirming. If you want to keep your history, export your orders, payments, expenses and inventory to CSV from within the app first.",
+    "helpTitle": "Questions?",
+    "helpBody": "Write to us and we will help you.",
+    "privacyLink": "See the app's Privacy Policy"
   }
 }

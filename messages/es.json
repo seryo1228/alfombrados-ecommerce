@@ -29,12 +29,30 @@
       "viewProject": "Ver Proyecto",
       "seeAll": "Ver Todos los Proyectos",
       "items": {
-        "item1": { "title": "Alfombra Geométrica Sunset", "description": "Diseño moderno con tonos cálidos para sala de estar" },
-        "item2": { "title": "Tapete Floral Lavanda", "description": "Inspirado en jardines botánicos, estilo orgánico" },
-        "item3": { "title": "Alfombra Abstracta Bosque", "description": "Paleta natural con texturas mixtas cut & loop" },
-        "item4": { "title": "Tapete Minimalista Dorado", "description": "Líneas limpias con acentos metálicos" },
-        "item5": { "title": "Alfombra Oceánica XL", "description": "Pieza statement para espacios amplios" },
-        "item6": { "title": "Tapete Custom Logo", "description": "Diseño corporativo personalizado para oficina" }
+        "item1": {
+          "title": "Alfombra Geométrica Sunset",
+          "description": "Diseño moderno con tonos cálidos para sala de estar"
+        },
+        "item2": {
+          "title": "Tapete Floral Lavanda",
+          "description": "Inspirado en jardines botánicos, estilo orgánico"
+        },
+        "item3": {
+          "title": "Alfombra Abstracta Bosque",
+          "description": "Paleta natural con texturas mixtas cut & loop"
+        },
+        "item4": {
+          "title": "Tapete Minimalista Dorado",
+          "description": "Líneas limpias con acentos metálicos"
+        },
+        "item5": {
+          "title": "Alfombra Oceánica XL",
+          "description": "Pieza statement para espacios amplios"
+        },
+        "item6": {
+          "title": "Tapete Custom Logo",
+          "description": "Diseño corporativo personalizado para oficina"
+        }
       }
     },
     "about": {
@@ -44,10 +62,22 @@
       "description2": "Creemos que el arte manual tiene el poder de transformar vidas. Por eso enseñamos, creamos y compartimos esta pasión con todos los que quieran aprender. Desde nuestros talleres hasta cada pieza personalizada, buscamos dejar una huella positiva.",
       "floatingCard": "Personas capacitadas en tufting",
       "pillars": {
-        "impact": { "title": "Impacto Social", "description": "Generamos empleo y oportunidades en nuestra comunidad" },
-        "craft": { "title": "Artesanía Premium", "description": "Materiales de primera calidad en cada pieza" },
-        "community": { "title": "Comunidad", "description": "Red de artesanos que crecen juntos" },
-        "education": { "title": "Educación", "description": "Talleres accesibles para todos los niveles" }
+        "impact": {
+          "title": "Impacto Social",
+          "description": "Generamos empleo y oportunidades en nuestra comunidad"
+        },
+        "craft": {
+          "title": "Artesanía Premium",
+          "description": "Materiales de primera calidad en cada pieza"
+        },
+        "community": {
+          "title": "Comunidad",
+          "description": "Red de artesanos que crecen juntos"
+        },
+        "education": {
+          "title": "Educación",
+          "description": "Talleres accesibles para todos los niveles"
+        }
       }
     },
     "features": {
@@ -280,7 +310,9 @@
     "machines": "Máquinas de Tufting",
     "yarn": "Lanas e Hilos",
     "frames": "Bastidores",
-    "copyright": "2026 Alfombra2. Proyecto social desarrollado en San Antonio de los Altos, Venezuela. Todos los derechos reservados."
+    "copyright": "2026 Alfombra2. Proyecto social desarrollado en San Antonio de los Altos, Venezuela. Todos los derechos reservados.",
+    "appPrivacy": "Privacidad de la App",
+    "deleteAccount": "Eliminar Cuenta"
   },
   "privacy": {
     "title": "Política de Privacidad",
@@ -399,5 +431,198 @@
     "learnMore": "Saber Más",
     "contactUs": "Contáctanos",
     "whatsapp": "WhatsApp"
+  },
+  "appPrivacy": {
+    "backHome": "Volver al inicio",
+    "badge": "App móvil",
+    "title": "Política de Privacidad — App Alfombra2",
+    "subtitle": "Qué datos maneja la aplicación de gestión Alfombra2, dónde se guardan y con quién se comparten.",
+    "lastUpdated": "Última actualización: 7 de agosto de 2026",
+    "intro": "Alfombra2 es una aplicación de gestión para talleres de alfombras artesanales: permite llevar inventario, pedidos, producción, cobros, gastos y caja. Esta política aplica exclusivamente a la aplicación móvil (com.alfombrados.erp). La tienda online se rige por su propia política de privacidad.",
+    "highlightLabel": "Lo esencial en una frase:",
+    "highlight": "tus datos de negocio se guardan en tu propio teléfono. Solo salen del dispositivo si tú creas una cuenta en la nube para respaldarlos o usas las funciones de inteligencia artificial.",
+    "s1Title": "1. Quién es responsable",
+    "s1Body": "El responsable del tratamiento de los datos es el desarrollador de Alfombra2. Para cualquier consulta sobre privacidad, escribe a",
+    "s2Title": "2. Qué datos maneja la aplicación",
+    "dataGroups": [
+      {
+        "title": "Datos de tu negocio",
+        "body": "Los datos que registras al usar la app: productos e inventario, pedidos, órdenes de producción, cobros, gastos, movimientos de caja, activos y los datos de tus clientes (nombre, teléfono y canal de contacto). Se guardan en una base de datos local dentro de tu dispositivo y funcionan sin conexión a internet. La app no accede a la agenda de contactos de tu teléfono."
+      },
+      {
+        "title": "Datos de cuenta (opcional)",
+        "body": "Solo si decides crear una cuenta en la nube para respaldar y sincronizar tus datos entre dispositivos: tu nombre, tu correo electrónico, el nombre de tu negocio y una contraseña. La contraseña nunca se guarda en texto plano: se almacena cifrada con bcrypt y no es legible ni siquiera para nosotros."
+      },
+      {
+        "title": "Fotos y cámara",
+        "body": "La app solicita acceso a la cámara y a tus fotos únicamente cuando tú eliges añadir una imagen a un producto o a un pedido, o subir una referencia visual para generar un diseño. No se accede a tu galería en segundo plano."
+      },
+      {
+        "title": "Micrófono",
+        "body": "La app solicita acceso al micrófono únicamente cuando tú activas el dictado por voz. El audio se envía para transcribirlo a texto y no se almacena después de la transcripción."
+      },
+      {
+        "title": "Datos biométricos",
+        "body": "Si activas el desbloqueo con huella o reconocimiento facial, la verificación la realiza el sistema operativo de tu teléfono. La app solo recibe un resultado de correcto o incorrecto: nunca accede a tu huella ni a tu rostro, ni los transmite a ningún servidor."
+      },
+      {
+        "title": "Analítica y errores",
+        "body": "Para entender qué funciones se usan y detectar fallos, la app puede enviar eventos anónimos (por ejemplo, se creó un pedido) y mensajes de error técnicos. Estos eventos no incluyen nombres de clientes, correos, descripciones ni montos individuales. Se identifican con un código aleatorio, no con tu identidad personal."
+      }
+    ],
+    "s3Title": "3. Con quién se comparten los datos",
+    "s3Body": "No vendemos tus datos ni los usamos con fines publicitarios. Se comparten únicamente con los proveedores necesarios para que ciertas funciones existan:",
+    "thirdParties": [
+      {
+        "name": "OpenAI",
+        "data": "El texto que escribes al asistente y el audio que dictas",
+        "when": "Solo al usar el asistente o el dictado por voz"
+      },
+      {
+        "name": "Google (Gemini)",
+        "data": "La descripción y la imagen de referencia del diseño",
+        "when": "Solo al generar un diseño de alfombra"
+      },
+      {
+        "name": "RevenueCat",
+        "data": "Identificador de cuenta y estado de la suscripción",
+        "when": "Solo si contratas el plan Pro"
+      },
+      {
+        "name": "Google Play / App Store",
+        "data": "El pago de la suscripción",
+        "when": "Solo al comprar o renovar"
+      },
+      {
+        "name": "Cloudinary",
+        "data": "Las imágenes que subes",
+        "when": "Solo con cuenta en la nube activa"
+      },
+      {
+        "name": "PostHog",
+        "data": "Eventos anónimos de uso y errores",
+        "when": "Durante el uso normal"
+      },
+      {
+        "name": "Proveedor de correo",
+        "data": "Tu correo, para enviarte el código de verificación",
+        "when": "Solo al registrarte o recuperar la cuenta"
+      }
+    ],
+    "s3Note": "También podríamos revelar información si una ley o una autoridad competente nos obliga formalmente a hacerlo.",
+    "s4Title": "4. Dónde se almacenan",
+    "s4Body": "Los datos locales viven en tu dispositivo, protegidos por el aislamiento entre aplicaciones del sistema operativo. Si activas la cuenta en la nube, una copia se guarda en nuestros servidores (alojados en Estados Unidos), donde los datos de cada negocio están separados de los de los demás y solo son accesibles con tus credenciales.",
+    "s5Title": "5. Seguridad",
+    "securityItems": [
+      "Toda comunicación con nuestros servidores viaja cifrada mediante HTTPS.",
+      "Las contraseñas se almacenan con cifrado bcrypt, nunca en texto plano.",
+      "Puedes proteger la app con un PIN y con tu huella o rostro.",
+      "Los datos de cada negocio están aislados: una cuenta nunca puede acceder a los datos de otra."
+    ],
+    "s5Note": "Ningún sistema es infalible, pero mantenemos estas medidas y las revisamos ante cualquier incidente.",
+    "s6Title": "6. Cuánto tiempo se conservan",
+    "s6Body": "Los datos locales permanecen en tu dispositivo hasta que los borres o desinstales la app. Los datos en la nube se conservan mientras tu cuenta exista. Al eliminar tu cuenta, se borran de inmediato y de forma permanente de la base de datos; pueden persistir hasta 14 días en las copias de seguridad automáticas, tras lo cual esas copias expiran y se eliminan solas.",
+    "s7Title": "7. Tus derechos",
+    "rights": [
+      {
+        "label": "Acceso y portabilidad",
+        "body": "puedes exportar tus pedidos, cobros, gastos e inventario a archivos CSV desde la propia app."
+      },
+      {
+        "label": "Rectificación",
+        "body": "puedes editar o borrar cualquier registro directamente en la app."
+      },
+      {
+        "label": "Eliminación",
+        "body": "puedes borrar tu cuenta y todos sus datos cuando quieras."
+      },
+      {
+        "label": "Retirar permisos",
+        "body": "puedes revocar el acceso a cámara, micrófono o biometría desde los ajustes de tu teléfono; solo dejarán de funcionar las funciones que dependen de ellos."
+      }
+    ],
+    "deleteLink": "Cómo eliminar tu cuenta y tus datos",
+    "s8Title": "8. Menores de edad",
+    "s8Body": "Alfombra2 es una herramienta de gestión empresarial dirigida a personas adultas. No está diseñada para menores de 13 años ni recopila datos de ellos de forma consciente.",
+    "s9Title": "9. Cambios en esta política",
+    "s9Body": "Si actualizamos esta política, cambiaremos la fecha del encabezado y publicaremos la nueva versión en esta misma dirección. Si el cambio es significativo, lo avisaremos dentro de la aplicación.",
+    "s10Title": "10. Contacto",
+    "s10Body": "Para dudas, solicitudes sobre tus datos o cualquier asunto de privacidad, escríbenos. Respondemos en un plazo máximo de 30 días."
+  },
+  "deleteAccount": {
+    "backHome": "Volver al inicio",
+    "badge": "App móvil",
+    "title": "Eliminar tu cuenta y tus datos",
+    "subtitle": "Cómo borrar tu cuenta de la app Alfombra2 y toda la información asociada.",
+    "lastUpdated": "Aplicación: Alfombra2 (com.alfombrados.erp) · Actualizado el 7 de agosto de 2026",
+    "intro": "Puedes eliminar tu cuenta de Alfombra2 y todos los datos asociados en cualquier momento. Tienes dos maneras de hacerlo.",
+    "opt1Title": "Opción 1 — Desde la aplicación (inmediato)",
+    "steps": [
+      "Abre Alfombra2 e inicia sesión con tu cuenta.",
+      "Ve a la pestaña Más y entra en Configuración.",
+      "Baja hasta la sección Cuenta y toca Eliminar cuenta.",
+      "Confirma escribiendo tu contraseña. La eliminación se ejecuta al instante."
+    ],
+    "opt1Note": "Por seguridad, solo el titular de la cuenta puede eliminarla, y por eso se pide la contraseña de nuevo.",
+    "opt2Title": "Opción 2 — Por correo electrónico",
+    "opt2Body": "Si ya no tienes acceso a la aplicación, escríbenos desde la misma dirección de correo con la que te registraste y procesaremos la eliminación.",
+    "opt2Button": "Solicitar eliminación por correo",
+    "opt2Note": "Verificaremos que la solicitud proviene del titular y la completaremos en un plazo máximo de 30 días (normalmente en menos de 72 horas). Te confirmaremos por correo cuando esté hecha.",
+    "deletedTitle": "Qué se elimina",
+    "deletedIntro": "Se borran de forma permanente de nuestros servidores:",
+    "deletedItems": [
+      {
+        "cat": "Cuenta",
+        "data": "Tu usuario, nombre, correo, contraseña y el negocio asociado"
+      },
+      {
+        "cat": "Clientes",
+        "data": "Nombres, teléfonos y canales de contacto"
+      },
+      {
+        "cat": "Pedidos",
+        "data": "Pedidos, artículos, historial de estados y órdenes de producción"
+      },
+      {
+        "cat": "Finanzas",
+        "data": "Cobros, gastos, transferencias, ajustes de caja y tasas de cambio"
+      },
+      {
+        "cat": "Inventario",
+        "data": "Productos, lotes, movimientos, categorías, marcas y activos"
+      },
+      {
+        "cat": "Configuración",
+        "data": "Cajas, métodos de pago y contadores del negocio"
+      },
+      {
+        "cat": "Asistente",
+        "data": "Registro de acciones y consumo de funciones de IA"
+      }
+    ],
+    "restTitle": "Qué ocurre con el resto",
+    "restItems": [
+      {
+        "title": "Datos en tu teléfono",
+        "body": "la información guardada localmente en el dispositivo se elimina al desinstalar la aplicación o al borrar los datos de la app desde los ajustes del sistema."
+      },
+      {
+        "title": "Copias de seguridad",
+        "body": "tus datos pueden permanecer hasta 14 días en las copias de seguridad automáticas de la base de datos. Pasado ese plazo, esas copias expiran y se eliminan solas."
+      },
+      {
+        "title": "Suscripción",
+        "body": "eliminar la cuenta no cancela tu suscripción. Si tienes el plan Pro activo, cancélalo desde tu suscripción en Google Play o en la App Store para evitar futuras renovaciones."
+      },
+      {
+        "title": "Registros de facturación",
+        "body": "las tiendas de aplicaciones conservan sus propios comprobantes de compra según sus políticas; esos registros no están bajo nuestro control."
+      }
+    ],
+    "warningLabel": "La eliminación es irreversible.",
+    "warning": "No existe forma de recuperar la cuenta ni los datos después de confirmarla. Si quieres conservar tu historial, exporta antes tus pedidos, cobros, gastos e inventario a CSV desde la propia aplicación.",
+    "helpTitle": "¿Dudas?",
+    "helpBody": "Escríbenos y te ayudamos.",
+    "privacyLink": "Ver la Política de Privacidad de la app"
   }
 }
