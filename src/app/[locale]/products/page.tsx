@@ -203,7 +203,7 @@ export default function ProductsPage() {
 
   // Real rugs from ERP
   const [realRugs, setRealRugs] = useState<RugDesign[]>([]);
-  const [rugsLoading, setRugsLoading] = useState(true);
+  const [, setRugsLoading] = useState(true);
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -342,7 +342,7 @@ export default function ProductsPage() {
     addItem({
       productId: rug.id,
       name: rug.name,
-      category: "alfombra" as any,
+      category: "alfombra",
       priceUsd: rug.priceUsd,
       quantity: 1,
       imageUrl: rug.image,

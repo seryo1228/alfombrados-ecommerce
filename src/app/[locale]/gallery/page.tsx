@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -460,8 +460,10 @@ export default function GalleryPage() {
                       addToCart({
                         productId: selectedItem.id,
                         name: selectedItem.title,
+                        category: "alfombra",
                         priceUsd: Number(selectedItem.salePriceUsd),
-                        imageUrl: selectedItem.imageUrl || undefined,
+                        quantity: 1,
+                        imageUrl: selectedItem.imageUrl || null,
                         maxStock: 1,
                       });
                       toast.success(isEs ? "Agregado al carrito" : "Added to cart");

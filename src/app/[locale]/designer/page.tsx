@@ -13,7 +13,6 @@ import {
   Sparkles,
   Upload,
   Calculator,
-  Image as ImageIcon,
   MessageCircle,
   Loader2,
   Download,

@@ -7,8 +7,8 @@ import type { CartItem } from "@/types";
 interface CartState {
   items: CartItem[];
   addItem: (item: CartItem) => void;
-  removeItem: (productId: number) => void;
-  updateQuantity: (productId: number, quantity: number) => void;
+  removeItem: (productId: CartItem["productId"]) => void;
+  updateQuantity: (productId: CartItem["productId"], quantity: number) => void;
   clearCart: () => void;
   totalItems: () => number;
   totalPrice: () => number;
