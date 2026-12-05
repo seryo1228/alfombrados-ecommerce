@@ -1,5 +1,6 @@
 "use client";
 
+import { isAxiosError } from "axios";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
@@ -118,8 +119,8 @@ export default function CheckoutPage() {
         clearCart();
         window.location.href = result.checkoutUrl;
       }
-    } catch (err: any) {
-      const msg = err?.response?.data?.error || err?.message || "Error al procesar la orden";
+    } catch (err: unknown) {
+      const msg = (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) || (err instanceof Error && err.message) || "Error al procesar la orden";
       toast.error(msg);
     } finally {
       setIsSubmitting(false);

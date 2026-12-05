@@ -184,7 +184,7 @@ function VideoPlayer({
   source: VideoSource;
   muted: boolean;
   playing: boolean;
-  videoRef: React.RefObject<HTMLVideoElement | null>;
+  videoRef: React.RefObject<HTMLVideoElement>;
   onEnded: () => void;
   onClick: () => void;
 }) {
@@ -278,7 +278,7 @@ function WorkshopVideos({ isEs }: { isEs: boolean }) {
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
   const [heroImageLoaded, setHeroImageLoaded] = useState(true);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const hasVideos = WORKSHOP_VIDEOS.length > 0;
   const current = hasVideos ? WORKSHOP_VIDEOS[index] : null;
   const currentKind = current ? detectKind(current.src) : "local";

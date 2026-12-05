@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useMemo, useState, useEffect, useCallback } from "react";
-import { Canvas, useFrame, useThree, ThreeEvent } from "@react-three/fiber";
+import { useRef, useMemo, useState, useEffect } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Environment } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -208,23 +208,20 @@ function DanglingThread({ from, color }: { from: [number, number, number]; color
     return curve.getPoints(20);
   }, [from]);
 
-  const lineGeom = useMemo(() => {
+  const line = useMemo(() => {
     const geom = new THREE.BufferGeometry().setFromPoints(points);
-    return geom;
-  }, [points]);
+    const mat = new THREE.LineBasicMaterial({ color, linewidth: 2, transparent: true, opacity: 0.5 });
+    return new THREE.Line(geom, mat);
+  }, [points, color]);
 
-  return (
-    <line geometry={lineGeom}>
-      <lineBasicMaterial color={color} linewidth={2} transparent opacity={0.5} />
-    </line>
-  );
+  return <primitive object={line} />;
 }
 
 /* ─────────────────────────────────────────────────────────────
    Mouse tracker — projects mouse to 3D plane
    ───────────────────────────────────────────────────────────── */
 function MouseTracker({ mousePos }: { mousePos: React.MutableRefObject<THREE.Vector3> }) {
-  const { camera, size } = useThree();
+  const { camera } = useThree();
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 

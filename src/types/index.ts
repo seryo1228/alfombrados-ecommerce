@@ -9,6 +9,7 @@ export type ItemCategory =
   | "tela"
   | "silicon"
   | "repuestos"
+  | "alfombra"
   | "otro";
 
 export type Currency = "USD" | "VES";
@@ -65,7 +66,7 @@ export interface Course {
 
 // Cart item
 export interface CartItem {
-  productId: number;
+  productId: number | string;
   name: string;
   category: ItemCategory;
   priceUsd: number;
@@ -108,7 +109,8 @@ export interface OrderSubmission {
   customer: CheckoutCustomer;
   shipping: ShippingAddress;
   items: Array<{
-    productId: number;
+    // string = pieza de la galería (portafolio); ver nota en CartItem.
+    productId: CartItem["productId"];
     quantity: number;
   }>;
   rugQuote?: RugQuote;
@@ -131,7 +133,9 @@ export interface DesignResponse {
 // Exchange rate
 export interface ExchangeRate {
   id: number;
-  rateVesPerUsd: number;
+  // La API pública manda las tasas BCV como string decimal (columna numeric).
+  vesPerUsd: number | string | null;
+  vesPerEur?: number | string | null;
   effectiveDate: string;
 }
 
