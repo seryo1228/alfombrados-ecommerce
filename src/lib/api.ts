@@ -16,6 +16,10 @@ const api = axios.create({
   },
 });
 
+/** Token de la verificación anti-robots (Turnstile), si está activa. */
+const captchaHeaders = (token?: string | null) =>
+  token ? { headers: { "x-captcha-token": token } } : undefined;
+
 // Public endpoints (no auth required)
 export const publicApi = {
   // Site config
@@ -122,30 +126,30 @@ export const publicApi = {
   },
 
   // Orders
-  submitOrder: async (order: OrderSubmission) => {
-    const { data } = await api.post("/public/orders", order);
+  submitOrder: async (order: OrderSubmission, captchaToken?: string | null) => {
+    const { data } = await api.post("/public/orders", order, captchaHeaders(captchaToken));
     return data;
   },
 
   // Stripe checkout
-  createStripeCheckout: async (order: Omit<OrderSubmission, "paymentMethod">) => {
+  createStripeCheckout: async (order: Omit<OrderSubmission, "paymentMethod">, captchaToken?: string | null) => {
     const { data } = await api.post<{
       orderId: string;
       orderNumber: string;
       totalUsd: number;
       sessionUrl: string;
-    }>("/public/checkout/stripe", order);
+    }>("/public/checkout/stripe", order, captchaHeaders(captchaToken));
     return data;
   },
 
   // Binance Pay checkout
-  createBinanceCheckout: async (order: Omit<OrderSubmission, "paymentMethod">) => {
+  createBinanceCheckout: async (order: Omit<OrderSubmission, "paymentMethod">, captchaToken?: string | null) => {
     const { data } = await api.post<{
       orderId: string;
       orderNumber: string;
       totalUsd: number;
       checkoutUrl: string;
-    }>("/public/checkout/binance", order);
+    }>("/public/checkout/binance", order, captchaHeaders(captchaToken));
     return data;
   },
 

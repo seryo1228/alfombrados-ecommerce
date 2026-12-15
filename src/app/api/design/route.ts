@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { hit, visitorIp } from "@/lib/rate-limit";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+// Cada diseño gasta créditos de Gemini: límite por visitante y tope diario del sitio.
+// Se ajustan con DESIGN_LIMIT_PER_HOUR y DESIGN_LIMIT_PER_DAY.
+const PER_VISITOR_PER_HOUR = Number(process.env.DESIGN_LIMIT_PER_HOUR) || 5;
+const SITE_PER_DAY = Number(process.env.DESIGN_LIMIT_PER_DAY) || 300;
+const MAX_PROMPT_CHARS = 1000;
+const MAX_IMAGE_BASE64_CHARS = 7_000_000; // unos 5 MB de imagen
+
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent";
 
 // System prompt for rug design generation — optimized for tufting artisans
@@ -26,12 +34,35 @@ If the user provides text: Create an original illustrated rug design based on th
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { imageBase64, prompt } = body;
+    const { imageBase64, prompt } = body ?? {};
 
     if (!imageBase64 && !prompt) {
       return NextResponse.json(
         { error: "Provide an image or prompt" },
         { status: 400 }
+      );
+    }
+    if (
+      (prompt != null && (typeof prompt !== "string" || prompt.length > MAX_PROMPT_CHARS)) ||
+      (imageBase64 != null && (typeof imageBase64 !== "string" || imageBase64.length > MAX_IMAGE_BASE64_CHARS))
+    ) {
+      return NextResponse.json(
+        { error: "La descripción o la imagen es demasiado grande" },
+        { status: 413 }
+      );
+    }
+
+    const ip = visitorIp(request.headers);
+    if (!hit(`design:${ip}`, PER_VISITOR_PER_HOUR, 60 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Llegaste al límite de diseños por hora. Intenta más tarde o escríbenos por WhatsApp." },
+        { status: 429 }
+      );
+    }
+    if (!hit("design:site", SITE_PER_DAY, 24 * 60 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "El diseñador está muy ocupado hoy. Intenta mañana o escríbenos por WhatsApp." },
+        { status: 429 }
       );
     }
 

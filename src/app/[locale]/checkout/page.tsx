@@ -1,7 +1,7 @@
 "use client";
 
 import { isAxiosError } from "axios";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import { useCartStore } from "@/store/cart";
 import { useCurrencyStore, formatPrice } from "@/components/layout/currency-switcher";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { publicApi } from "@/lib/api";
+import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/turnstile";
 import { toast } from "sonner";
 import type { ContactChannel } from "@/types";
 
@@ -50,6 +51,9 @@ export default function CheckoutPage() {
 
   const [paymentMethod, setPaymentMethod] = useState<PayMethod>("whatsapp");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
+  const onCaptchaToken = useCallback((token: string | null) => setCaptchaToken(token), []);
 
   const [form, setForm] = useState({
     name: "",
@@ -90,6 +94,10 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      toast.error("Completa la verificación de seguridad antes de continuar");
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -97,7 +105,7 @@ export default function CheckoutPage() {
         const result = await publicApi.submitOrder({
           ...orderBase(),
           paymentMethod: "whatsapp",
-        });
+        }, captchaToken);
         clearCart();
         toast.success(`Orden #${result.orderNumber} creada!`);
         const itemsList = items
@@ -110,18 +118,20 @@ export default function CheckoutPage() {
         router.push("/checkout/success?order=" + result.orderNumber);
 
       } else if (paymentMethod === "stripe") {
-        const result = await publicApi.createStripeCheckout(orderBase());
+        const result = await publicApi.createStripeCheckout(orderBase(), captchaToken);
         clearCart();
         window.location.href = result.sessionUrl;
 
       } else if (paymentMethod === "binance") {
-        const result = await publicApi.createBinanceCheckout(orderBase());
+        const result = await publicApi.createBinanceCheckout(orderBase(), captchaToken);
         clearCart();
         window.location.href = result.checkoutUrl;
       }
     } catch (err: unknown) {
       const msg = (isAxiosError<{ error?: string }>(err) && err.response?.data?.error) || (err instanceof Error && err.message) || "Error al procesar la orden";
       toast.error(msg);
+      // El token de verificación ya se usó: se pide uno nuevo para reintentar
+      if (TURNSTILE_SITE_KEY) setCaptchaReset((n) => n + 1);
     } finally {
       setIsSubmitting(false);
     }
@@ -372,11 +382,13 @@ export default function CheckoutPage() {
                   )}
                 </div>
 
+                <Turnstile onToken={onCaptchaToken} resetKey={captchaReset} />
+
                 <Button
                   type="submit"
                   className="w-full text-white"
                   size="lg"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || (!!TURNSTILE_SITE_KEY && !captchaToken)}
                   style={{
                     backgroundColor:
                       paymentMethod === "whatsapp" ? "#25D366"
